@@ -12,7 +12,7 @@ pub trait BendingBuddyRepository {
     fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
-    ) -> impl Future<Output = NetworkResponseState<BendingBuddyResponseItem>> + Send;
+    ) -> impl Future<Output = NetworkResponseState<Vec<BendingBuddyResponseItem>>> + Send;
 }
 
 pub struct BendingBuddyRepositoryImpl<S> {
@@ -35,7 +35,7 @@ impl<S: RemoteDataSource> BendingBuddyRepository for BendingBuddyRepositoryImpl<
     fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
-    ) -> impl Future<Output = NetworkResponseState<BendingBuddyResponseItem>> + Send {
+    ) -> impl Future<Output = NetworkResponseState<Vec<BendingBuddyResponseItem>>> + Send {
         self.remote_data_source
             .get_bending_buddy_by_name(bending_buddy_name)
     }

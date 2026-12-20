@@ -5,7 +5,7 @@ use dioxus::prelude::*;
 use crate::di::datasource::provide_remote_data_source;
 use crate::di::mapper::{
     provide_bending_buddy_detail_ui_mapper, provide_bending_buddy_home_ui_mapper,
-    provide_bending_buddy_list_mapper, provide_bending_buddy_mapper,
+    provide_bending_buddy_list_mapper,
 };
 use crate::di::network::provide_bending_buddy_api;
 use crate::di::repository::provide_bending_buddy_repository;
@@ -56,11 +56,14 @@ fn ViewModelStoreOwner(
 }
 
 fn create_home_view_model() -> Result<HomeViewModel, reqwest::Error> {
-    let bending_buddy_repository =
-        provide_bending_buddy_repository(provide_remote_data_source(provide_bending_buddy_api()?));
+    let bending_buddy_api = provide_bending_buddy_api()?;
     Ok(HomeViewModel::new(
         provide_get_all_bending_buddies_use_case(
-            bending_buddy_repository,
+            provide_bending_buddy_repository(provide_remote_data_source(bending_buddy_api.clone())),
+            provide_bending_buddy_list_mapper(),
+        ),
+        provide_get_bending_buddy_by_name_use_case(
+            provide_bending_buddy_repository(provide_remote_data_source(bending_buddy_api)),
             provide_bending_buddy_list_mapper(),
         ),
         Rc::new(provide_bending_buddy_home_ui_mapper()),
@@ -73,7 +76,7 @@ fn create_detail_view_model() -> Result<DetailViewModel, reqwest::Error> {
     Ok(DetailViewModel::new(
         provide_get_bending_buddy_by_name_use_case(
             bending_buddy_repository,
-            provide_bending_buddy_mapper(),
+            provide_bending_buddy_list_mapper(),
         ),
         Rc::new(provide_bending_buddy_detail_ui_mapper()),
     ))

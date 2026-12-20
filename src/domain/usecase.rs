@@ -2,7 +2,7 @@ use std::future::Future;
 use std::pin::Pin;
 
 use crate::data::dto::BendingBuddyResponseItem;
-use crate::data::mapper::{BendingBuddyListMapper, BendingBuddyMapper};
+use crate::data::mapper::BendingBuddyListMapper;
 use crate::data::repository::BendingBuddyRepository;
 use crate::data::NetworkResponseState;
 use crate::domain::BendingBuddyEntity;
@@ -73,24 +73,24 @@ pub trait GetBendingBuddyByNameUseCase {
     fn invoke<'a>(
         &'a self,
         bending_buddy_name: &'a str,
-        emit: &'a mut dyn FnMut(NetworkResponseState<BendingBuddyEntity>),
+        emit: &'a mut dyn FnMut(NetworkResponseState<Vec<BendingBuddyEntity>>),
     ) -> Pin<Box<dyn Future<Output = ()> + 'a>>;
 }
 
 pub struct GetBendingBuddyByNameUseCaseImpl<R, M> {
     bending_buddy_repository: R,
-    bending_buddy_mapper: M,
+    bending_buddy_list_mapper: M,
 }
 
 impl<R, M> GetBendingBuddyByNameUseCaseImpl<R, M>
 where
     R: BendingBuddyRepository,
-    M: BendingBuddyMapper<BendingBuddyResponseItem, BendingBuddyEntity>,
+    M: BendingBuddyListMapper<BendingBuddyResponseItem, BendingBuddyEntity>,
 {
-    pub fn new(bending_buddy_repository: R, bending_buddy_mapper: M) -> Self {
+    pub fn new(bending_buddy_repository: R, bending_buddy_list_mapper: M) -> Self {
         Self {
             bending_buddy_repository,
-            bending_buddy_mapper,
+            bending_buddy_list_mapper,
         }
     }
 }
@@ -98,12 +98,12 @@ where
 impl<R, M> GetBendingBuddyByNameUseCase for GetBendingBuddyByNameUseCaseImpl<R, M>
 where
     R: BendingBuddyRepository,
-    M: BendingBuddyMapper<BendingBuddyResponseItem, BendingBuddyEntity>,
+    M: BendingBuddyListMapper<BendingBuddyResponseItem, BendingBuddyEntity>,
 {
     fn invoke<'a>(
         &'a self,
         bending_buddy_name: &'a str,
-        emit: &'a mut dyn FnMut(NetworkResponseState<BendingBuddyEntity>),
+        emit: &'a mut dyn FnMut(NetworkResponseState<Vec<BendingBuddyEntity>>),
     ) -> Pin<Box<dyn Future<Output = ()> + 'a>> {
         Box::pin(async move {
             emit(NetworkResponseState::Loading);
@@ -120,7 +120,7 @@ where
                 NetworkResponseState::Loading => {}
 
                 NetworkResponseState::Success(result) => emit(NetworkResponseState::Success(Some(
-                    self.bending_buddy_mapper.map(result),
+                    self.bending_buddy_list_mapper.map(result),
                 ))),
             }
         })

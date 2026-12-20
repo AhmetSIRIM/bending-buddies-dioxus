@@ -7,6 +7,7 @@ pub const CHARACTERS_PATH: &str = "characters";
 /// `CHARACTERS_PATH` returns 20 items.
 pub const ALL_CHARACTERS_PATH: &str = "characters?perPage=NUMBER&page=NUMBER";
 
+#[derive(Clone)]
 pub struct BendingBuddyApi {
     client: reqwest::Client,
     base_url: String,
@@ -34,7 +35,7 @@ impl BendingBuddyApi {
     pub async fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
-    ) -> Result<BendingBuddyResponseItem, reqwest::Error> {
+    ) -> Result<Option<Vec<BendingBuddyResponseItem>>, reqwest::Error> {
         self.client
             .get(format!("{}{}", self.base_url, CHARACTERS_PATH))
             .query(&[("name", bending_buddy_name)])

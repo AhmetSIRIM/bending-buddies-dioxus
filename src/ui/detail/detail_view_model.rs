@@ -1,6 +1,7 @@
 use std::rc::Rc;
 
 use dioxus::core::{spawn_forever, Task};
+use dioxus::logger::tracing::warn;
 use dioxus::prelude::*;
 
 use crate::data::mapper::BendingBuddyMapper;
@@ -52,9 +53,15 @@ impl DetailViewModel {
                             message: UNKNOWN_ERROR,
                         },
                         NetworkResponseState::Loading => DetailUiState::Loading,
-                        NetworkResponseState::Success(result) => DetailUiState::Success {
-                            detail_ui_data: bending_buddy_mapper.map(result),
-                        },
+                        NetworkResponseState::Success(result) => {
+                            let first_match = result.and_then(|list| list.into_iter().next());
+                            if first_match.is_none() {
+                                warn!("No character matches the name query {bending_buddy_name:?}");
+                            }
+                            DetailUiState::Success {
+                                detail_ui_data: bending_buddy_mapper.map(first_match),
+                            }
+                        }
                     }))
                 })
                 .await;

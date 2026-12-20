@@ -1,15 +1,8 @@
 use crate::data::dto::BendingBuddyResponseItem;
-use crate::data::mapper::{
-    BendingBuddyListMapper, BendingBuddyListMapperImpl, BendingBuddyMapper, BendingBuddyMapperImpl,
-};
+use crate::data::mapper::{BendingBuddyListMapper, BendingBuddyListMapperImpl, BendingBuddyMapper};
 use crate::domain::BendingBuddyEntity;
 use crate::ui::detail::{BendingBuddyDetailUiMapperImpl, DetailUiData};
 use crate::ui::home::{BendingBuddyHomeUiMapperImpl, HomeUiData};
-
-pub fn provide_bending_buddy_mapper(
-) -> impl BendingBuddyMapper<BendingBuddyResponseItem, BendingBuddyEntity> {
-    BendingBuddyMapperImpl
-}
 
 pub fn provide_bending_buddy_list_mapper(
 ) -> impl BendingBuddyListMapper<BendingBuddyResponseItem, BendingBuddyEntity> {
