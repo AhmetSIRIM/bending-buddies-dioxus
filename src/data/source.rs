@@ -16,21 +16,21 @@ pub trait RemoteDataSource {
     ) -> impl Future<Output = NetworkResponseState<Vec<BendingBuddyResponseItem>>> + Send;
 }
 
-pub struct RemoteDataSourceImpl {
-    bending_buddy_api: BendingBuddyApi,
+pub struct RemoteDataSourceImpl<A> {
+    bending_buddy_api: A,
 }
 
-impl RemoteDataSourceImpl {
-    pub fn new(bending_buddy_api: BendingBuddyApi) -> Self {
+impl<A: BendingBuddyApi> RemoteDataSourceImpl<A> {
+    pub fn new(bending_buddy_api: A) -> Self {
         Self { bending_buddy_api }
     }
 }
 
-impl RemoteDataSource for RemoteDataSourceImpl {
+impl<A: BendingBuddyApi + Sync> RemoteDataSource for RemoteDataSourceImpl<A> {
     async fn get_all_bending_buddies(&self) -> NetworkResponseState<Vec<BendingBuddyResponseItem>> {
         match self.bending_buddy_api.get_all_bending_buddies().await {
             Ok(response) => NetworkResponseState::Success(response),
-            Err(exception) => NetworkResponseState::Error(Arc::new(exception)),
+            Err(exception) => NetworkResponseState::Error(Arc::from(exception)),
         }
     }
 
@@ -44,7 +44,7 @@ impl RemoteDataSource for RemoteDataSourceImpl {
             .await
         {
             Ok(response) => NetworkResponseState::Success(response),
-            Err(exception) => NetworkResponseState::Error(Arc::new(exception)),
+            Err(exception) => NetworkResponseState::Error(Arc::from(exception)),
         }
     }
 }
