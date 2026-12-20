@@ -54,7 +54,7 @@ impl DetailViewModel {
                         },
                         NetworkResponseState::Loading => DetailUiState::Loading,
                         NetworkResponseState::Success(result) => {
-                            let first_match = result.and_then(|list| list.into_iter().next());
+                            let first_match = result.into_iter().next();
                             if first_match.is_none() {
                                 warn!("No character matches the name query {bending_buddy_name:?}");
                             }

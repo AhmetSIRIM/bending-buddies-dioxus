@@ -5,7 +5,7 @@ use std::sync::Arc;
 pub enum NetworkResponseState<T> {
     Loading,
     Error(Arc<dyn Error + Send + Sync>),
-    Success(Option<T>),
+    Success(T),
 }
 
 impl<T: PartialEq> PartialEq for NetworkResponseState<T> {

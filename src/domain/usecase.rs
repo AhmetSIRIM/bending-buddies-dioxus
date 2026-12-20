@@ -58,9 +58,9 @@ where
 
                 NetworkResponseState::Loading => {}
 
-                NetworkResponseState::Success(result) => emit(NetworkResponseState::Success(Some(
-                    self.bending_buddy_list_mapper.map(result),
-                ))),
+                NetworkResponseState::Success(result) => emit(NetworkResponseState::Success(
+                    self.bending_buddy_list_mapper.map(Some(result)),
+                )),
             }
         })
     }
@@ -119,9 +119,9 @@ where
 
                 NetworkResponseState::Loading => {}
 
-                NetworkResponseState::Success(result) => emit(NetworkResponseState::Success(Some(
-                    self.bending_buddy_list_mapper.map(result),
-                ))),
+                NetworkResponseState::Success(result) => emit(NetworkResponseState::Success(
+                    self.bending_buddy_list_mapper.map(Some(result)),
+                )),
             }
         })
     }

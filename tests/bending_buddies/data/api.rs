@@ -55,7 +55,7 @@ async fn when_get_all_bending_buddies_request_returns_valid_response_element() {
         .await
         .expect("the sample response parses");
 
-    assert!(response.as_ref().and_then(|list| list.first()).is_some());
+    assert!(!response.is_empty());
 }
 
 /// Path validation test of get_all_bending_buddies request
@@ -68,13 +68,10 @@ async fn when_get_all_bending_buddies_request_path_is_same() {
     )
     .await;
 
-    let response = bending_buddy_api_for_test
-        .get_all_bending_buddies()
-        .await
-        .expect("the sample response parses");
+    let response = bending_buddy_api_for_test.get_all_bending_buddies().await;
     let request_path = take_request_path(&mock_web_server).await;
 
-    assert!(response.is_some());
+    assert!(response.is_ok());
     assert_eq!(request_path, GET_ALL_BENDING_BUDDIES_PATH);
 }
 
@@ -88,12 +85,9 @@ async fn when_get_all_bending_buddies_request_response_is_not_null() {
     )
     .await;
 
-    let response = bending_buddy_api_for_test
-        .get_all_bending_buddies()
-        .await
-        .expect("the sample response parses");
+    let response = bending_buddy_api_for_test.get_all_bending_buddies().await;
 
-    assert!(response.is_some());
+    assert!(response.is_ok());
 }
 
 /// Path validation test of get_bending_buddy_by_name request with Korra input
@@ -108,11 +102,10 @@ async fn when_get_bending_buddy_by_name_request_with_korra_input_path_is_same() 
 
     let response = bending_buddy_api_for_test
         .get_bending_buddy_by_name(KORRA_PARAMETER)
-        .await
-        .expect("the sample response parses");
+        .await;
     let request_path = take_request_path(&mock_web_server).await;
 
-    assert!(response.is_some());
+    assert!(response.is_ok());
     assert_eq!(
         request_path,
         GET_BENDING_BUDDY_BY_NAME_PATH_WITH_KORRA_INPUT
@@ -131,10 +124,9 @@ async fn when_get_bending_buddy_by_name_request_is_not_null() {
 
     let response = bending_buddy_api_for_test
         .get_bending_buddy_by_name(KORRA_PARAMETER)
-        .await
-        .expect("the sample response parses");
+        .await;
 
-    assert!(response.is_some());
+    assert!(response.is_ok());
 }
 
 /// Response correctness test of get_bending_buddy_by_name request with Korra input
@@ -153,10 +145,7 @@ async fn when_get_bending_buddy_by_name_request_with_korra_parameter_is_return_c
         .expect("the sample response parses");
 
     assert_eq!(
-        response
-            .as_ref()
-            .and_then(|list| list.first())
-            .and_then(|item| item.name.as_deref()),
+        response.first().and_then(|item| item.name.as_deref()),
         Some(KORRA_PARAMETER)
     );
 }

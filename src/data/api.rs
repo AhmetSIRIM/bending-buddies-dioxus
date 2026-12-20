@@ -14,16 +14,12 @@ pub const ALL_CHARACTERS_PATH: &str = "characters?perPage=NUMBER&page=NUMBER";
 pub trait BendingBuddyApi {
     fn get_all_bending_buddies(
         &self,
-    ) -> impl Future<
-        Output = Result<Option<Vec<BendingBuddyResponseItem>>, Box<dyn Error + Send + Sync>>,
-    > + Send;
+    ) -> impl Future<Output = Result<Vec<BendingBuddyResponseItem>, Box<dyn Error + Send + Sync>>> + Send;
 
     fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
-    ) -> impl Future<
-        Output = Result<Option<Vec<BendingBuddyResponseItem>>, Box<dyn Error + Send + Sync>>,
-    > + Send;
+    ) -> impl Future<Output = Result<Vec<BendingBuddyResponseItem>, Box<dyn Error + Send + Sync>>> + Send;
 }
 
 #[derive(Clone)]
@@ -43,7 +39,7 @@ impl BendingBuddyApiImpl {
 impl BendingBuddyApi for BendingBuddyApiImpl {
     async fn get_all_bending_buddies(
         &self,
-    ) -> Result<Option<Vec<BendingBuddyResponseItem>>, Box<dyn Error + Send + Sync>> {
+    ) -> Result<Vec<BendingBuddyResponseItem>, Box<dyn Error + Send + Sync>> {
         Ok(self
             .client
             .get(format!("{}{}", self.base_url, ALL_CHARACTERS_PATH))
@@ -57,7 +53,7 @@ impl BendingBuddyApi for BendingBuddyApiImpl {
     async fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
-    ) -> Result<Option<Vec<BendingBuddyResponseItem>>, Box<dyn Error + Send + Sync>> {
+    ) -> Result<Vec<BendingBuddyResponseItem>, Box<dyn Error + Send + Sync>> {
         Ok(self
             .client
             .get(format!("{}{}", self.base_url, CHARACTERS_PATH))

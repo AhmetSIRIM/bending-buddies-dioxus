@@ -8,7 +8,7 @@ pub const SAMPLE_RESPONSE_FOR_GET_BENDING_BUDDY_BY_NAME_WITH_KORRA_INPUT: &str =
 pub const GET_BENDING_BUDDY_BY_NAME_PATH_WITH_KORRA_INPUT: &str = "/characters?name=Korra";
 pub const KORRA_PARAMETER: &str = "Korra";
 
-pub fn sample_bending_buddy_item() -> BendingBuddyResponseItem {
+pub fn sample_bending_buddy_response_item() -> BendingBuddyResponseItem {
     BendingBuddyResponseItem {
         affiliation: None,
         allies: None,
