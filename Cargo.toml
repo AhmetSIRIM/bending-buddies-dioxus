@@ -12,3 +12,7 @@ tokio = { version = "1", default-features = false, features = ["time"] }
 [features]
 default = ["mobile"]
 mobile = ["dioxus/mobile"]
+
+[dev-dependencies]
+tokio = { version = "1", default-features = false, features = ["macros", "rt"] }
+wiremock = "0.6"
