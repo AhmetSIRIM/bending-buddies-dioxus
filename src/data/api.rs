@@ -26,7 +26,7 @@ impl BendingBuddyApi {
             .await
     }
 
-    pub async fn get_bending_buddies_by_name(
+    pub async fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
     ) -> Result<BendingBuddyResponseItem, reqwest::Error> {

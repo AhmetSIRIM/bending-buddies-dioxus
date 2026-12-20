@@ -10,7 +10,7 @@ pub trait RemoteDataSource {
         &self,
     ) -> impl Future<Output = NetworkResponseState<Vec<BendingBuddyResponseItem>>> + Send;
 
-    fn get_bending_buddies_by_name(
+    fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
     ) -> impl Future<Output = NetworkResponseState<BendingBuddyResponseItem>> + Send;
@@ -34,13 +34,13 @@ impl RemoteDataSource for RemoteDataSourceImpl {
         }
     }
 
-    async fn get_bending_buddies_by_name(
+    async fn get_bending_buddy_by_name(
         &self,
         bending_buddy_name: &str,
     ) -> NetworkResponseState<BendingBuddyResponseItem> {
         match self
             .bending_buddy_api
-            .get_bending_buddies_by_name(bending_buddy_name)
+            .get_bending_buddy_by_name(bending_buddy_name)
             .await
         {
             Ok(response) => NetworkResponseState::Success(Some(response)),
