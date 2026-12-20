@@ -1,12 +1,6 @@
 use serde::Deserialize;
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
-pub struct BendingBuddyResponse {
-    #[serde(rename = "characters")]
-    pub bending_buddy_response_item: Vec<BendingBuddyResponseItem>,
-}
-
-#[derive(Clone, Debug, PartialEq, Deserialize)]
 pub struct BendingBuddyResponseItem {
     pub affiliation: Option<String>,
     pub allies: Option<Vec<Option<String>>>,

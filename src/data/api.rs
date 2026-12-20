@@ -1,4 +1,4 @@
-use crate::data::dto::BendingBuddyResponse;
+use crate::data::dto::BendingBuddyResponseItem;
 
 pub const CHARACTERS_PATH: &str = "characters";
 
@@ -14,9 +14,25 @@ impl BendingBuddyApi {
         Self { client, base_url }
     }
 
-    pub async fn get_all_bending_buddies(&self) -> Result<BendingBuddyResponse, reqwest::Error> {
+    pub async fn get_all_bending_buddies(
+        &self,
+    ) -> Result<Option<Vec<BendingBuddyResponseItem>>, reqwest::Error> {
         self.client
             .get(format!("{}{}", self.base_url, CHARACTERS_PATH))
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await
+    }
+
+    pub async fn get_bending_buddies_by_name(
+        &self,
+        bending_buddy_name: &str,
+    ) -> Result<BendingBuddyResponseItem, reqwest::Error> {
+        self.client
+            .get(format!("{}{}", self.base_url, CHARACTERS_PATH))
+            .query(&[("name", bending_buddy_name)])
             .send()
             .await?
             .error_for_status()?
