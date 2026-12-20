@@ -1,10 +1,13 @@
 use std::time::Duration;
 
 use dioxus::core::Task;
+use dioxus::html::geometry::PixelsVector2D;
+use dioxus::logger::tracing::warn;
 use dioxus::prelude::*;
 
 use crate::ui::component::{BendingBuddyComponent, LayoutBendingBuddyBinding};
 use crate::ui::home::{HomeUiData, HomeUiState, HomeViewModel};
+use crate::ui::navigation::Route;
 use crate::ui::strings::ENTER_CHARACTER_NAME;
 use crate::ui::toast::Toaster;
 use crate::utility::search_extensions::SearchExtensions;
@@ -12,12 +15,38 @@ use crate::utility::search_extensions::SearchExtensions;
 const MINIMUM_SEARCH_LENGTH: usize = 2;
 const SEARCH_DEBOUNCE_TIME_IN_MILLISECONDS: u64 = 300;
 
+/// What the Home screen keeps while another route is shown: the adapter's items, as a
+/// fragment instance on the back stack keeps its fields, and the search text and the
+/// list's scroll offset, as its saved view state does. Provide it above the router.
+#[derive(Clone, Copy, PartialEq)]
+pub struct HomeFragmentRetainedState {
+    adapter_items: Signal<Vec<HomeUiData>>,
+    search_edit_text: Signal<String>,
+    list_scroll_top: Signal<f64>,
+}
+
+impl Default for HomeFragmentRetainedState {
+    fn default() -> Self {
+        Self {
+            adapter_items: Signal::new(Vec::new()),
+            search_edit_text: Signal::new(String::new()),
+            list_scroll_top: Signal::new(0.0),
+        }
+    }
+}
+
 #[component]
 pub fn HomeFragment() -> Element {
     let home_view_model = use_context::<HomeViewModel>();
     let toaster = use_context::<Toaster>();
-    let mut adapter_items = use_signal(Vec::<HomeUiData>::new);
-    let mut search_edit_text = use_signal(String::new);
+    let navigator = use_navigator();
+    let HomeFragmentRetainedState {
+        mut adapter_items,
+        mut search_edit_text,
+        mut list_scroll_top,
+    } = use_context();
+
+    use_hook(move || home_view_model.get_all_bending_buddies());
 
     // Text changes pass a length filter, then a debounce, then drop a repeat of the
     // last searched text, in that order.
@@ -51,8 +80,6 @@ pub fn HomeFragment() -> Element {
         }
     });
 
-    use_hook(move || home_view_model.get_all_bending_buddies());
-
     rsx! {
         div { class: "home-fragment",
             div { class: "search-input-container",
@@ -71,9 +98,27 @@ pub fn HomeFragment() -> Element {
                 }
                 label { class: "search-label", r#for: "search-edit-text", {ENTER_CHARACTER_NAME} }
             }
-            div { class: "bending-buddy-list",
+            div {
+                class: "bending-buddy-list",
+                onscroll: move |event| list_scroll_top.set(event.scroll_top()),
+                onmounted: move |event| async move {
+                    let scroll_offset = PixelsVector2D::new(0.0, *list_scroll_top.peek());
+                    if let Err(error) = event.scroll(scroll_offset, ScrollBehavior::Instant).await {
+                        warn!("The Home list did not return to its scroll position: {error}");
+                    }
+                },
                 for (position, home_ui_data) in adapter_items.read().iter().enumerate() {
-                    div { key: "{position}", class: "adapter-bending-buddy-item",
+                    div {
+                        key: "{position}",
+                        class: "adapter-bending-buddy-item",
+                        onclick: {
+                            let name = home_ui_data.name.clone();
+                            move |_| {
+                                navigator.push(Route::DetailFragment {
+                                    name: name.clone(),
+                                });
+                            }
+                        },
                         BendingBuddyComponent {
                             binding: {
                                 let mut binding = LayoutBendingBuddyBinding::default();

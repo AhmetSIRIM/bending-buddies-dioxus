@@ -123,6 +123,7 @@ body {
 .detail-fragment {
     box-sizing: border-box;
     height: 100vh;
+    padding: 80px 30px 150px;
 }
 
 .bending-buddy-detail {

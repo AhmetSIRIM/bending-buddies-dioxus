@@ -10,6 +10,10 @@ pub struct LayoutBendingBuddyBinding {
     pub bending_buddy_image: Option<String>,
     pub bending_buddy_name: Option<String>,
     pub bending_buddy_affiliation: Option<String>,
+    /// Name text size in px; `None` keeps the stylesheet's size.
+    pub bending_buddy_name_text_size: Option<f32>,
+    /// Affiliation text size in px; `None` keeps the stylesheet's size.
+    pub bending_buddy_affiliation_text_size: Option<f32>,
 }
 
 impl LayoutBendingBuddyBinding {
@@ -20,11 +24,23 @@ impl LayoutBendingBuddyBinding {
 
     pub fn set_bending_buddy_detail_data(&mut self, detail_ui_data: &DetailUiData) {
         self.bending_buddy_name = detail_ui_data.name.clone();
-        self.bending_buddy_name = detail_ui_data.affiliation.clone();
+        self.bending_buddy_affiliation = detail_ui_data.affiliation.clone();
         if let Some(image_url) = &detail_ui_data.image_url {
             self.bending_buddy_image = Some(image_url.clone());
         }
     }
+
+    pub fn set_name_text_size(&mut self, value: f32) {
+        self.bending_buddy_name_text_size = Some(value);
+    }
+
+    pub fn set_affiliation_text_size(&mut self, value: f32) {
+        self.bending_buddy_affiliation_text_size = Some(value);
+    }
+}
+
+fn font_size_style(text_size: Option<f32>) -> Option<String> {
+    text_size.map(|text_size| format!("font-size: {text_size}px;"))
 }
 
 #[component]
@@ -41,8 +57,16 @@ pub fn BendingBuddyComponent(binding: LayoutBendingBuddyBinding) -> Element {
                     img { src: "{image_url}" }
                 }
             }
-            div { class: "bending-buddy-name", "{name}" }
-            div { class: "bending-buddy-affiliation", "{affiliation}" }
+            div {
+                class: "bending-buddy-name",
+                style: font_size_style(binding.bending_buddy_name_text_size),
+                "{name}"
+            }
+            div {
+                class: "bending-buddy-affiliation",
+                style: font_size_style(binding.bending_buddy_affiliation_text_size),
+                "{affiliation}"
+            }
         }
     }
 }

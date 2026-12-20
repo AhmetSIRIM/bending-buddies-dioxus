@@ -1,6 +1,7 @@
 use std::rc::Rc;
 
 use dioxus::prelude::*;
+use dioxus::router::components::HistoryProvider;
 
 use crate::di::datasource::provide_remote_data_source;
 use crate::di::mapper::{
@@ -13,9 +14,10 @@ use crate::di::usecase::{
     provide_get_all_bending_buddies_use_case, provide_get_bending_buddy_by_name_use_case,
 };
 use crate::ui::detail::DetailViewModel;
-use crate::ui::home::HomeViewModel;
+use crate::ui::home::{HomeFragmentRetainedState, HomeViewModel};
 use crate::ui::navigation::Route;
 use crate::ui::toast::{ToastHost, Toaster};
+use crate::ui::web_view_history::use_web_view_history;
 
 const MAIN_CSS: Asset = asset!("/assets/main.css");
 
@@ -42,7 +44,8 @@ pub fn MainActivity() -> Element {
     }
 }
 
-/// Holds the view models above the router, so they survive route changes.
+/// Holds what must outlive route changes above the router: the view models, the Home
+/// screen's retained state and the router's history.
 #[component]
 fn ViewModelStoreOwner(
     home_view_model: HomeViewModel,
@@ -50,8 +53,13 @@ fn ViewModelStoreOwner(
 ) -> Element {
     use_context_provider(|| home_view_model);
     use_context_provider(|| detail_view_model);
+    use_context_provider(HomeFragmentRetainedState::default);
+    let web_view_history = use_web_view_history();
     rsx! {
-        Router::<Route> {}
+        HistoryProvider {
+            history: move |()| -> Rc<dyn History> { web_view_history.clone() },
+            Router::<Route> {}
+        }
     }
 }
 
