@@ -2,6 +2,11 @@ use crate::data::dto::BendingBuddyResponseItem;
 
 pub const CHARACTERS_PATH: &str = "characters";
 
+/// The all-characters request, sent as written: `NUMBER` is a literal placeholder, not a
+/// number. Observed server behaviour: this query returns the full list, where the bare
+/// `CHARACTERS_PATH` returns 20 items.
+pub const ALL_CHARACTERS_PATH: &str = "characters?perPage=NUMBER&page=NUMBER";
+
 pub struct BendingBuddyApi {
     client: reqwest::Client,
     base_url: String,
@@ -18,7 +23,7 @@ impl BendingBuddyApi {
         &self,
     ) -> Result<Option<Vec<BendingBuddyResponseItem>>, reqwest::Error> {
         self.client
-            .get(format!("{}{}", self.base_url, CHARACTERS_PATH))
+            .get(format!("{}{}", self.base_url, ALL_CHARACTERS_PATH))
             .send()
             .await?
             .error_for_status()?

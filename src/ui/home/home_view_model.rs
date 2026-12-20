@@ -52,7 +52,7 @@ impl HomeViewModel {
                         },
                         NetworkResponseState::Loading => HomeUiState::Loading,
                         NetworkResponseState::Success(result) => HomeUiState::Success {
-                            data: bending_buddy_list_mapper.map(result),
+                            home_ui_data_list: bending_buddy_list_mapper.map(result),
                         },
                     }))
                 })

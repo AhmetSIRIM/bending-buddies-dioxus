@@ -103,13 +103,32 @@ body {
     object-fit: contain;
 }
 
-.bending-buddy-name {
+.bending-buddy-name,
+.bending-buddy-affiliation {
     min-height: 1.2em;
-    margin-bottom: 24px;
     color: #000000;
     font-size: 16px;
     line-height: 1.2;
     text-align: center;
+}
+
+.bending-buddy-name {
+    margin-bottom: 4px;
+}
+
+.bending-buddy-affiliation {
+    margin-bottom: 24px;
+}
+
+.detail-fragment {
+    box-sizing: border-box;
+    height: 100vh;
+}
+
+.bending-buddy-detail {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 16px;
 }
 
 .toast {

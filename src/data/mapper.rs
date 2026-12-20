@@ -21,7 +21,7 @@ impl BendingBuddyMapper<Vec<BendingBuddyResponseItem>, Vec<BendingBuddyEntity>>
             .into_iter()
             .map(|item| BendingBuddyEntity {
                 name: item.name.unwrap_or_default(),
-                photo_url: item.photo_url.unwrap_or_default(),
+                image_url: item.photo_url.unwrap_or_default(),
                 affiliation: item.affiliation.unwrap_or_default(),
             })
             .collect()
@@ -40,12 +40,12 @@ impl BendingBuddyMapper<BendingBuddyResponseItem, BendingBuddyEntity> for Bendin
         match input {
             Some(item) => BendingBuddyEntity {
                 name: item.name.unwrap_or_default(),
-                photo_url: item.photo_url.unwrap_or_default(),
+                image_url: item.photo_url.unwrap_or_default(),
                 affiliation: item.affiliation.unwrap_or_default(),
             },
             None => BendingBuddyEntity {
                 name: String::new(),
-                photo_url: String::new(),
+                image_url: String::new(),
                 affiliation: String::new(),
             },
         }

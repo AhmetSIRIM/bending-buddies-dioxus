@@ -16,7 +16,9 @@ pub fn HomeFragment() -> Element {
         None => {}
         Some(HomeUiState::Error { message }) => toaster.show(message),
         Some(HomeUiState::Loading) => toaster.show("Loading"),
-        Some(HomeUiState::Success { data }) => adapter_items.set(data.clone()),
+        Some(HomeUiState::Success { home_ui_data_list }) => {
+            adapter_items.set(home_ui_data_list.clone())
+        }
     });
 
     rsx! {
@@ -37,7 +39,7 @@ pub fn HomeFragment() -> Element {
                         BendingBuddyComponent {
                             binding: {
                                 let mut binding = LayoutBendingBuddyBinding::default();
-                                binding.set_bending_buddy_data(home_ui_data);
+                                binding.set_bending_buddy_home_data(home_ui_data);
                                 binding
                             },
                         }

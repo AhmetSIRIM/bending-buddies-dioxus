@@ -11,7 +11,7 @@ impl BendingBuddyMapper<Vec<BendingBuddyEntity>, Vec<HomeUiData>> for BendingBud
             .into_iter()
             .map(|entity| HomeUiData {
                 name: entity.name,
-                image_url: entity.photo_url,
+                image_url: entity.image_url,
             })
             .collect()
     }

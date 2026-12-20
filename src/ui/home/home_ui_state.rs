@@ -7,6 +7,6 @@ pub struct HomeUiData {
 #[derive(Clone, Debug, PartialEq)]
 pub enum HomeUiState {
     Loading,
-    Success { data: Vec<HomeUiData> },
+    Success { home_ui_data_list: Vec<HomeUiData> },
     Error { message: &'static str },
 }
