@@ -47,25 +47,25 @@ pub fn HomeFragment() -> Element {
         mut list_scroll_top,
     } = use_context();
 
-    use_hook(move || home_view_model.get_all_bending_buddies());
-
-    // Text changes pass a length filter, then a debounce, then drop a repeat of the
-    // last searched text, in that order.
+    // Text changes pass a debounce, then drop a repeat of the last text that got
+    // through; blank text loads all characters, long enough text searches by name.
     let mut search_debounce_job = use_signal(|| None::<Task>);
     let last_searched_text = use_signal(|| None::<String>);
-    let mut on_search_text_changed = move |text: String| {
-        if !text.ok_with(MINIMUM_SEARCH_LENGTH) {
-            return;
-        }
+    let mut on_search_text_changed = move |input_text: String| {
         if let Some(job) = search_debounce_job.take() {
             job.cancel();
         }
         let mut last_searched_text = last_searched_text;
         search_debounce_job.set(Some(spawn(async move {
             tokio::time::sleep(Duration::from_millis(SEARCH_DEBOUNCE_TIME_IN_MILLISECONDS)).await;
-            if last_searched_text.peek().as_ref() != Some(&text) {
-                last_searched_text.set(Some(text.clone()));
-                home_view_model.get_bending_buddy_by_name(text);
+            if last_searched_text.peek().as_ref() == Some(&input_text) {
+                return;
+            }
+            last_searched_text.set(Some(input_text.clone()));
+            if input_text.trim().is_empty() {
+                home_view_model.get_all_bending_buddies();
+            } else if input_text.is_length_greater_or_equal_to(MINIMUM_SEARCH_LENGTH) {
+                home_view_model.get_bending_buddy_by_name(input_text);
             }
         })));
     };

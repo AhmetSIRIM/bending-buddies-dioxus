@@ -32,22 +32,3 @@ impl BendingBuddyListMapper<BendingBuddyResponseItem, BendingBuddyEntity>
     for BendingBuddyListMapperImpl
 {
 }
-
-pub struct BendingBuddyMapperImpl;
-
-impl BendingBuddyMapper<BendingBuddyResponseItem, BendingBuddyEntity> for BendingBuddyMapperImpl {
-    fn map(&self, input: Option<BendingBuddyResponseItem>) -> BendingBuddyEntity {
-        match input {
-            Some(item) => BendingBuddyEntity {
-                name: item.name.unwrap_or_default(),
-                image_url: item.photo_url.unwrap_or_default(),
-                affiliation: item.affiliation.unwrap_or_default(),
-            },
-            None => BendingBuddyEntity {
-                name: String::new(),
-                image_url: String::new(),
-                affiliation: String::new(),
-            },
-        }
-    }
-}
