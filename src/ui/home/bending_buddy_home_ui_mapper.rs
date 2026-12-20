@@ -1,5 +1,5 @@
 use crate::data::mapper::{BendingBuddyListMapper, BendingBuddyMapper};
-use crate::domain::BendingBuddyEntity;
+use crate::domain::entity::BendingBuddyEntity;
 use crate::ui::home::HomeUiData;
 
 pub struct BendingBuddyHomeUiMapperImpl;

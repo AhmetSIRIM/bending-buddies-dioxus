@@ -1,6 +1,6 @@
 use crate::data::dto::BendingBuddyResponseItem;
 use crate::data::mapper::{BendingBuddyListMapper, BendingBuddyListMapperImpl, BendingBuddyMapper};
-use crate::domain::BendingBuddyEntity;
+use crate::domain::entity::BendingBuddyEntity;
 use crate::ui::detail::{BendingBuddyDetailUiMapperImpl, DetailUiData};
 use crate::ui::home::{BendingBuddyHomeUiMapperImpl, HomeUiData};
 

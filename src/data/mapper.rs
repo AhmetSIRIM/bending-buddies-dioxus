@@ -1,5 +1,5 @@
 use crate::data::dto::BendingBuddyResponseItem;
-use crate::domain::BendingBuddyEntity;
+use crate::domain::entity::BendingBuddyEntity;
 
 pub trait BendingBuddyMapper<Input, Output> {
     fn map(&self, input: Option<Input>) -> Output;

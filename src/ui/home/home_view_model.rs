@@ -5,8 +5,8 @@ use dioxus::prelude::*;
 
 use crate::data::mapper::BendingBuddyListMapper;
 use crate::data::NetworkResponseState;
+use crate::domain::entity::BendingBuddyEntity;
 use crate::domain::usecase::{GetAllBendingBuddiesUseCase, GetBendingBuddyByNameUseCase};
-use crate::domain::BendingBuddyEntity;
 use crate::ui::home::{HomeUiData, HomeUiState};
 use crate::ui::strings::UNKNOWN_ERROR;
 
