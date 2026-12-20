@@ -1,0 +1,5 @@
+[application]
+android_manifest = "android/AndroidManifest.xml"
+
+[bundle]
+identifier = "com.whale.bendingbuddies"
