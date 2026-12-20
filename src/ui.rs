@@ -1,0 +1,6 @@
+pub mod component;
+pub mod home;
+pub mod main_activity;
+pub mod navigation;
+pub mod strings;
+pub mod toast;

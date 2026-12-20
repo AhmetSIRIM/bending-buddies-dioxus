@@ -1,15 +1,5 @@
-use dioxus::prelude::*;
+use bending_buddies::ui::main_activity::MainActivity;
 
 fn main() {
-    dioxus::launch(App);
-}
-
-#[component]
-fn App() -> Element {
-    rsx! {
-        div {
-            style: "display: flex; align-items: center; justify-content: center; height: 100vh;",
-            "Hello World!"
-        }
-    }
+    dioxus::launch(MainActivity);
 }

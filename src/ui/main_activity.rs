@@ -1,0 +1,52 @@
+use dioxus::prelude::*;
+
+use crate::di::datasource::provide_remote_data_source;
+use crate::di::mapper::{provide_bending_buddy_home_ui_mapper, provide_bending_buddy_list_mapper};
+use crate::di::network::provide_bending_buddy_api;
+use crate::di::repository::provide_bending_buddy_repository;
+use crate::di::usecase::provide_get_all_bending_buddies_use_case;
+use crate::ui::home::HomeViewModel;
+use crate::ui::navigation::Route;
+use crate::ui::toast::{ToastHost, Toaster};
+
+const MAIN_CSS: Asset = asset!("/assets/main.css");
+
+#[component]
+pub fn MainActivity() -> Element {
+    use_context_provider(Toaster::default);
+    let home_view_model = use_hook(|| create_home_view_model().map_err(|error| error.to_string()));
+
+    rsx! {
+        document::Stylesheet { href: MAIN_CSS }
+        match home_view_model {
+            Ok(home_view_model) => rsx! {
+                ViewModelStoreOwner { home_view_model }
+            },
+            Err(error) => rsx! {
+                div { class: "startup-error", "{error}" }
+            },
+        }
+        ToastHost {}
+    }
+}
+
+/// Holds the view models above the router, so they survive route changes.
+#[component]
+fn ViewModelStoreOwner(home_view_model: HomeViewModel) -> Element {
+    use_context_provider(|| home_view_model);
+    rsx! {
+        Router::<Route> {}
+    }
+}
+
+fn create_home_view_model() -> Result<HomeViewModel, reqwest::Error> {
+    let bending_buddy_repository =
+        provide_bending_buddy_repository(provide_remote_data_source(provide_bending_buddy_api()?));
+    Ok(HomeViewModel::new(
+        provide_get_all_bending_buddies_use_case(
+            bending_buddy_repository,
+            provide_bending_buddy_list_mapper(),
+        ),
+        std::rc::Rc::new(provide_bending_buddy_home_ui_mapper()),
+    ))
+}
