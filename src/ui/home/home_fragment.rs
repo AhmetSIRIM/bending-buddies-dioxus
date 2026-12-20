@@ -8,6 +8,7 @@ use dioxus::prelude::*;
 use crate::ui::component::{BendingBuddyComponent, LayoutBendingBuddyBinding};
 use crate::ui::home::{HomeUiData, HomeUiState, HomeViewModel};
 use crate::ui::navigation::Route;
+use crate::ui::progress_bar::ProgressBar;
 use crate::ui::strings::ENTER_CHARACTER_NAME;
 use crate::ui::toast::Toaster;
 use crate::utility::search_extensions::SearchExtensions;
@@ -71,12 +72,14 @@ pub fn HomeFragment() -> Element {
     use_hook(move || on_search_text_changed(search_edit_text.peek().clone()));
 
     let bending_buddy_home_ui_state = home_view_model.bending_buddy_home_ui_state();
+    let mut is_loading_progress_bar_visible = use_signal(|| false);
     use_effect(move || match &*bending_buddy_home_ui_state.read() {
         None => {}
         Some(HomeUiState::Error { message }) => toaster.show(message),
-        Some(HomeUiState::Loading) => toaster.show("Loading"),
+        Some(HomeUiState::Loading) => is_loading_progress_bar_visible.set(true),
         Some(HomeUiState::Success { home_ui_data_list }) => {
-            adapter_items.set(home_ui_data_list.clone())
+            adapter_items.set(home_ui_data_list.clone());
+            is_loading_progress_bar_visible.set(false);
         }
     });
 
@@ -128,6 +131,9 @@ pub fn HomeFragment() -> Element {
                         }
                     }
                 }
+            }
+            if is_loading_progress_bar_visible() {
+                div { class: "home-loading-progress-bar", ProgressBar {} }
             }
         }
     }
