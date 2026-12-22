@@ -59,9 +59,9 @@ fn remote_data_source_with_sample_response() -> RemoteDataSourceImpl<StubBending
     })
 }
 
-/// Success state test of get_all_bending_buddies function
+/// Success path test of get_all_bending_buddies function of RemoteDataSourceImpl
 #[tokio::test]
-async fn when_get_all_bending_buddies_return_state_is_success() {
+async fn when_get_all_bending_buddies_pass_the_try_block() {
     let remote_data_source_impl_for_test = remote_data_source_with_sample_response();
 
     let response = remote_data_source_impl_for_test
@@ -71,9 +71,9 @@ async fn when_get_all_bending_buddies_return_state_is_success() {
     assert!(matches!(response, NetworkResponseState::Success(_)));
 }
 
-/// Error state test of get_all_bending_buddies function
+/// Error path test of get_all_bending_buddies function of RemoteDataSourceImpl
 #[tokio::test]
-async fn when_get_all_bending_buddies_return_state_is_error() {
+async fn when_get_all_bending_buddies_can_not_pass_the_try_block() {
     let remote_data_source_impl_for_test = RemoteDataSourceImpl::new(SaboteurBendingBuddyApi);
 
     let response = remote_data_source_impl_for_test
@@ -83,9 +83,9 @@ async fn when_get_all_bending_buddies_return_state_is_error() {
     assert!(matches!(response, NetworkResponseState::Error(_)));
 }
 
-/// Success state test of get_bending_buddy_by_name function with Korra input
+/// Success path test of get_bending_buddy_by_name function of RemoteDataSourceImpl with Korra input
 #[tokio::test]
-async fn when_get_bending_buddy_by_name_with_korra_parameter_return_state_is_success() {
+async fn when_get_bending_buddy_by_name_with_korra_input_pass_the_try_block() {
     let remote_data_source_impl_for_test = remote_data_source_with_sample_response();
 
     let response = remote_data_source_impl_for_test
@@ -95,9 +95,9 @@ async fn when_get_bending_buddy_by_name_with_korra_parameter_return_state_is_suc
     assert!(matches!(response, NetworkResponseState::Success(_)));
 }
 
-/// Error state test of get_bending_buddy_by_name function with Korra input
+/// Error path test of get_bending_buddy_by_name function of RemoteDataSourceImpl with Korra input
 #[tokio::test]
-async fn when_get_bending_buddy_by_name_with_korra_parameter_return_state_is_error() {
+async fn when_get_bending_buddy_by_name_with_korra_input_can_not_pass_the_try_block() {
     let remote_data_source_impl_for_test = RemoteDataSourceImpl::new(SaboteurBendingBuddyApi);
 
     let response = remote_data_source_impl_for_test

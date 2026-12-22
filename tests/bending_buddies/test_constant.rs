@@ -1,3 +1,7 @@
+use std::error::Error;
+use std::io;
+use std::sync::Arc;
+
 use bending_buddies::data::dto::BendingBuddyResponseItem;
 
 pub const SAMPLE_RESPONSE_FOR_GET_ALL_BENDING_BUDDIES: &str =
@@ -17,4 +21,16 @@ pub fn sample_bending_buddy_response_item() -> BendingBuddyResponseItem {
         name: Some(KORRA_PARAMETER.to_string()),
         photo_url: None,
     }
+}
+
+/// The state a stub emits after `Loading`.
+#[derive(Clone, Copy)]
+pub enum NetworkResponseStateEnumForTest {
+    Error,
+    Success,
+    Loading,
+}
+
+pub fn sample_unknown_error_exception() -> Arc<dyn Error + Send + Sync> {
+    Arc::new(io::Error::other("An unknown error occurred"))
 }
