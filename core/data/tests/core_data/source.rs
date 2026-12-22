@@ -6,7 +6,7 @@ use core_data::api::BendingBuddyApi;
 use core_data::dto::BendingBuddyResponseItem;
 use core_data::source::{RemoteDataSource, RemoteDataSourceImpl};
 
-use crate::test_constant::{sample_bending_buddy_response_item, KORRA_PARAMETER};
+use crate::data_test_constant::{sample_bending_buddy_response_item, KORRA_PARAMETER};
 
 /// Answers the all-characters request, and the by-name request for
 /// `bending_buddy_name` only, with `bending_buddies`. Any other name fails.

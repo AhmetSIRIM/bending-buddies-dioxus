@@ -2,7 +2,7 @@ use core_common::NetworkResponseState;
 use core_data::mapper::BendingBuddyListMapperImpl;
 use core_domain::repository::BendingBuddyRepository;
 
-use crate::test_constant::{NetworkResponseStateEnumForTest, KORRA_PARAMETER};
+use crate::data_test_constant::{NetworkResponseStateEnumForTest, KORRA_PARAMETER};
 
 mod stub_bending_buddy_repository;
 

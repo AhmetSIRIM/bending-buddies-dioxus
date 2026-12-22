@@ -4,7 +4,7 @@ use core_data::mapper::BendingBuddyListMapperImpl;
 use core_domain::entity::BendingBuddyEntity;
 use core_domain::repository::BendingBuddyRepository;
 
-use crate::test_constant::{
+use crate::data_test_constant::{
     sample_bending_buddy_response_item, sample_unknown_error_exception,
     NetworkResponseStateEnumForTest,
 };

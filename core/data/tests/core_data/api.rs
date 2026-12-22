@@ -2,7 +2,7 @@ use core_data::api::{BendingBuddyApi, BendingBuddyApiImpl};
 use wiremock::matchers::any;
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
-use crate::test_constant::{
+use crate::data_test_constant::{
     GET_ALL_BENDING_BUDDIES_PATH, GET_BENDING_BUDDY_BY_NAME_PATH_WITH_KORRA_INPUT, KORRA_PARAMETER,
     SAMPLE_RESPONSE_FOR_GET_ALL_BENDING_BUDDIES,
     SAMPLE_RESPONSE_FOR_GET_BENDING_BUDDY_BY_NAME_WITH_KORRA_INPUT,
