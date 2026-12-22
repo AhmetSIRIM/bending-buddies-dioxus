@@ -7,8 +7,8 @@ use dioxus::prelude::*;
 
 use crate::ui::component::{BendingBuddyComponent, LayoutBendingBuddyBinding};
 use crate::ui::home::{HomeUiData, HomeUiState, HomeViewModel};
+use crate::ui::lottie_animation_view::{LottieAnimationView, ANIMATION_LOADING};
 use crate::ui::navigation::Route;
-use crate::ui::progress_bar::ProgressBar;
 use crate::ui::strings::ENTER_CHARACTER_NAME;
 use crate::ui::toast::Toaster;
 use crate::utility::search_extensions::SearchExtensions;
@@ -48,7 +48,8 @@ pub fn HomeFragment() -> Element {
     } = use_context();
 
     // Text changes pass a debounce, then drop a repeat of the last text that got
-    // through; blank text loads all characters, long enough text searches by name.
+    // through; blank text loads all characters while the list is empty, long enough
+    // text searches by name.
     let mut search_debounce_job = use_signal(|| None::<Task>);
     let last_searched_text = use_signal(|| None::<String>);
     let mut on_search_text_changed = move |input_text: String| {
@@ -62,7 +63,7 @@ pub fn HomeFragment() -> Element {
                 return;
             }
             last_searched_text.set(Some(input_text.clone()));
-            if input_text.trim().is_empty() {
+            if input_text.trim().is_empty() && adapter_items.peek().is_empty() {
                 home_view_model.get_all_bending_buddies();
             } else if input_text.is_length_greater_or_equal_to(MINIMUM_SEARCH_LENGTH) {
                 home_view_model.get_bending_buddy_by_name(input_text);
@@ -72,14 +73,19 @@ pub fn HomeFragment() -> Element {
     use_hook(move || on_search_text_changed(search_edit_text.peek().clone()));
 
     let bending_buddy_home_ui_state = home_view_model.bending_buddy_home_ui_state();
-    let mut is_loading_progress_bar_visible = use_signal(|| false);
+    let mut is_bending_buddy_list_visible = use_signal(|| true);
+    let mut is_animation_view_home_loading_visible = use_signal(|| false);
     use_effect(move || match &*bending_buddy_home_ui_state.read() {
         None => {}
         Some(HomeUiState::Error { message }) => toaster.show(message),
-        Some(HomeUiState::Loading) => is_loading_progress_bar_visible.set(true),
+        Some(HomeUiState::Loading) => {
+            is_bending_buddy_list_visible.set(false);
+            is_animation_view_home_loading_visible.set(true);
+        }
         Some(HomeUiState::Success { home_ui_data_list }) => {
             adapter_items.set(home_ui_data_list.clone());
-            is_loading_progress_bar_visible.set(false);
+            is_bending_buddy_list_visible.set(true);
+            is_animation_view_home_loading_visible.set(false);
         }
     });
 
@@ -103,6 +109,7 @@ pub fn HomeFragment() -> Element {
             }
             div {
                 class: "bending-buddy-list",
+                visibility: if is_bending_buddy_list_visible() { "visible" } else { "hidden" },
                 onscroll: move |event| list_scroll_top.set(event.scroll_top()),
                 onmounted: move |event| async move {
                     let scroll_offset = PixelsVector2D::new(0.0, *list_scroll_top.peek());
@@ -132,8 +139,11 @@ pub fn HomeFragment() -> Element {
                     }
                 }
             }
-            if is_loading_progress_bar_visible() {
-                div { class: "home-loading-progress-bar", ProgressBar {} }
+            LottieAnimationView {
+                id: "animation-view-home-loading",
+                class: "animation-view-home-loading",
+                animation: ANIMATION_LOADING,
+                is_visible: is_animation_view_home_loading_visible(),
             }
         }
     }

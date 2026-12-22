@@ -44,10 +44,7 @@ fn font_size_style(text_size: Option<f32>) -> Option<String> {
 }
 
 #[component]
-pub fn BendingBuddyComponent(
-    binding: LayoutBendingBuddyBinding,
-    #[props(default)] children: Element,
-) -> Element {
+pub fn BendingBuddyComponent(binding: LayoutBendingBuddyBinding) -> Element {
     let name = binding.bending_buddy_name.clone().unwrap_or_default();
     let affiliation = binding
         .bending_buddy_affiliation
@@ -70,7 +67,6 @@ pub fn BendingBuddyComponent(
                 style: font_size_style(binding.bending_buddy_affiliation_text_size),
                 "{affiliation}"
             }
-            {children}
         }
     }
 }

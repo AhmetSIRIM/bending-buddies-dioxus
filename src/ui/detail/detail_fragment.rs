@@ -2,7 +2,7 @@ use dioxus::prelude::*;
 
 use crate::ui::component::{BendingBuddyComponent, LayoutBendingBuddyBinding};
 use crate::ui::detail::{DetailUiState, DetailViewModel};
-use crate::ui::progress_bar::ProgressBar;
+use crate::ui::lottie_animation_view::{LottieAnimationView, ANIMATION_LOADING};
 use crate::ui::toast::Toaster;
 use crate::utility::search_extensions::SearchExtensions;
 
@@ -21,11 +21,15 @@ pub fn DetailFragment(name: String) -> Element {
     });
 
     let bending_buddy_detail_ui_state = detail_view_model.bending_buddy_detail_ui_state();
-    let mut is_loading_progress_bar_visible = use_signal(|| false);
+    let mut is_bending_buddy_detail_visible = use_signal(|| true);
+    let mut is_animation_view_detail_loading_visible = use_signal(|| false);
     use_effect(move || match &*bending_buddy_detail_ui_state.read() {
         None => {}
         Some(DetailUiState::Error { message }) => toaster.show(message),
-        Some(DetailUiState::Loading) => is_loading_progress_bar_visible.set(true),
+        Some(DetailUiState::Loading) => {
+            is_bending_buddy_detail_visible.set(false);
+            is_animation_view_detail_loading_visible.set(true);
+        }
         Some(DetailUiState::Success { detail_ui_data }) => {
             {
                 let mut binding = binding.write();
@@ -33,18 +37,23 @@ pub fn DetailFragment(name: String) -> Element {
                 binding.set_name_text_size(NAME_TEXT_SIZE_IN_SP);
                 binding.set_affiliation_text_size(AFFILIATION_TEXT_SIZE_IN_SP);
             }
-            is_loading_progress_bar_visible.set(false);
+            is_bending_buddy_detail_visible.set(true);
+            is_animation_view_detail_loading_visible.set(false);
         }
     });
 
     rsx! {
         div { class: "detail-fragment",
-            div { class: "bending-buddy-detail",
-                BendingBuddyComponent { binding: binding(),
-                    if is_loading_progress_bar_visible() {
-                        div { class: "detail-loading-progress-bar", ProgressBar {} }
-                    }
-                }
+            div {
+                class: "bending-buddy-detail",
+                visibility: if is_bending_buddy_detail_visible() { "visible" } else { "hidden" },
+                BendingBuddyComponent { binding: binding() }
+            }
+            LottieAnimationView {
+                id: "animation-view-detail-loading",
+                class: "animation-view-detail-loading",
+                animation: ANIMATION_LOADING,
+                is_visible: is_animation_view_detail_loading_visible(),
             }
         }
     }

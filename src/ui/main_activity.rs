@@ -15,6 +15,7 @@ use crate::di::usecase::{
 };
 use crate::ui::detail::DetailViewModel;
 use crate::ui::home::{HomeFragmentRetainedState, HomeViewModel};
+use crate::ui::lottie_animation_view::LOTTIE_LIGHT_JS;
 use crate::ui::navigation::Route;
 use crate::ui::toast::{ToastHost, Toaster};
 use crate::ui::web_view_history::use_web_view_history;
@@ -32,6 +33,7 @@ pub fn MainActivity() -> Element {
 
     rsx! {
         document::Stylesheet { href: MAIN_CSS }
+        document::Script { src: LOTTIE_LIGHT_JS }
         match view_models {
             Ok((home_view_model, detail_view_model)) => rsx! {
                 ViewModelStoreOwner { home_view_model, detail_view_model }
