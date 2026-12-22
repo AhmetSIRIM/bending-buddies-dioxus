@@ -15,8 +15,8 @@ use crate::utility::search_extensions::SearchExtensions;
 
 const MINIMUM_SEARCH_LENGTH: usize = 2;
 const SEARCH_DEBOUNCE_TIME_IN_MILLISECONDS: u64 = 300;
-// A list shorter than this is taken for the result of a search by name. A list of exactly
-// this length or longer is taken for the full list.
+// A list shorter than this is taken for the result of a search by name, a longer one for
+// the full list. A list of exactly this length is taken for neither.
 const MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT: usize = 20;
 
 /// What the Home screen keeps while another route is shown: the adapter's items, as a
@@ -52,7 +52,8 @@ pub fn HomeFragment() -> Element {
 
     // Text changes pass a debounce, then drop a repeat of the last text that got
     // through; blank text loads all characters only while the list is shorter than the
-    // maximum length above, long enough text searches by name.
+    // maximum length above, long enough text searches by name only while it is longer.
+    // At exactly that length neither request starts.
     let mut search_debounce_job = use_signal(|| None::<Task>);
     let last_searched_text = use_signal(|| None::<String>);
     let mut on_search_text_changed = move |input_text: String| {
@@ -71,7 +72,10 @@ pub fn HomeFragment() -> Element {
                     < MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT
             {
                 home_view_model.get_all_bending_buddies();
-            } else if input_text.is_length_greater_or_equal_to(MINIMUM_SEARCH_LENGTH) {
+            } else if input_text.is_length_greater_or_equal_to(MINIMUM_SEARCH_LENGTH)
+                && adapter_items.peek().len()
+                    > MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT
+            {
                 home_view_model.get_bending_buddy_by_name(input_text);
             }
         })));
