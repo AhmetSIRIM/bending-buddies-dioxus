@@ -72,11 +72,13 @@ pub fn HomeFragment() -> Element {
                     < MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT
             {
                 home_view_model.get_all_bending_buddies();
+                hide_keyboard().await;
             } else if input_text.is_length_greater_or_equal_to(MINIMUM_SEARCH_LENGTH)
                 && adapter_items.peek().len()
                     > MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT
             {
                 home_view_model.get_bending_buddy_by_name(input_text);
+                hide_keyboard().await;
             }
         })));
     };
@@ -156,5 +158,14 @@ pub fn HomeFragment() -> Element {
                 is_visible: is_animation_view_home_loading_visible(),
             }
         }
+    }
+}
+
+/// Hides the soft keyboard by taking the focus from the search field: the WebView shows
+/// the keyboard only while a text field has the focus.
+async fn hide_keyboard() {
+    let blur_script = r#"document.getElementById("search-edit-text").blur();"#;
+    if let Err(error) = document::eval(blur_script).await {
+        warn!("The keyboard may still be open: {error:?}");
     }
 }
