@@ -1,0 +1,7 @@
+[package]
+name = "core-domain"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core-common.workspace = true

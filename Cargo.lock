@@ -203,11 +203,13 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 name = "bending-buddies"
 version = "0.1.0"
 dependencies = [
+ "core-data",
+ "core-domain",
+ "core-presentation",
  "dioxus",
- "reqwest",
- "serde",
- "tokio",
- "wiremock",
+ "feature-detail",
+ "feature-home",
+ "navigation",
 ]
 
 [[package]]
@@ -524,6 +526,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "core-common"
+version = "0.1.0"
+
+[[package]]
+name = "core-data"
+version = "0.1.0"
+dependencies = [
+ "core-common",
+ "core-domain",
+ "reqwest",
+ "serde",
+ "tokio",
+ "wiremock",
+]
+
+[[package]]
+name = "core-domain"
+version = "0.1.0"
+dependencies = [
+ "core-common",
+]
+
+[[package]]
 name = "core-foundation"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -574,6 +599,14 @@ dependencies = [
  "bitflags 2.13.2",
  "core-foundation",
  "libc",
+]
+
+[[package]]
+name = "core-presentation"
+version = "0.1.0"
+dependencies = [
+ "dioxus",
+ "tokio",
 ]
 
 [[package]]
@@ -1404,6 +1437,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
 dependencies = [
  "simd-adler32",
+]
+
+[[package]]
+name = "feature-detail"
+version = "0.1.0"
+dependencies = [
+ "core-common",
+ "core-domain",
+ "core-presentation",
+ "dioxus",
+]
+
+[[package]]
+name = "feature-home"
+version = "0.1.0"
+dependencies = [
+ "core-common",
+ "core-domain",
+ "core-presentation",
+ "dioxus",
+ "navigation",
+ "tokio",
 ]
 
 [[package]]
@@ -2878,6 +2933,13 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "tempfile",
+]
+
+[[package]]
+name = "navigation"
+version = "0.1.0"
+dependencies = [
+ "dioxus",
 ]
 
 [[package]]

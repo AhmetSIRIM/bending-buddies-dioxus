@@ -1,0 +1,12 @@
+[package]
+name = "feature-home"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core-common.workspace = true
+core-domain.workspace = true
+core-presentation.workspace = true
+dioxus.workspace = true
+navigation.workspace = true
+tokio = { workspace = true, features = ["time"] }

@@ -1,0 +1,17 @@
+[package]
+name = "bending-buddies"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core-data.workspace = true
+core-domain.workspace = true
+core-presentation.workspace = true
+dioxus.workspace = true
+feature-detail.workspace = true
+feature-home.workspace = true
+navigation.workspace = true
+
+[features]
+default = ["mobile"]
+mobile = ["dioxus/mobile"]

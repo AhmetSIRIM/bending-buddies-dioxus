@@ -1,0 +1,8 @@
+[package]
+name = "core-presentation"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+dioxus.workspace = true
+tokio = { workspace = true, features = ["time"] }

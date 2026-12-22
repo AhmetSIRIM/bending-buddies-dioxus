@@ -1,18 +1,31 @@
-[package]
-name = "bending-buddies"
+[workspace]
+resolver = "2"
+members = [
+    "app",
+    "core/common",
+    "core/data",
+    "core/domain",
+    "core/presentation",
+    "feature/detail",
+    "feature/home",
+    "navigation",
+]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2021"
 
-[dependencies]
+[workspace.dependencies]
+core-common = { path = "core/common" }
+core-data = { path = "core/data" }
+core-domain = { path = "core/domain" }
+core-presentation = { path = "core/presentation" }
+feature-detail = { path = "feature/detail" }
+feature-home = { path = "feature/home" }
+navigation = { path = "navigation" }
+
 dioxus = { version = "=0.7.10", features = ["router"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 serde = { version = "1", features = ["derive"] }
-tokio = { version = "1", default-features = false, features = ["time"] }
-
-[features]
-default = ["mobile"]
-mobile = ["dioxus/mobile"]
-
-[dev-dependencies]
-tokio = { version = "1", default-features = false, features = ["macros", "rt"] }
+tokio = { version = "1", default-features = false }
 wiremock = "0.6"
