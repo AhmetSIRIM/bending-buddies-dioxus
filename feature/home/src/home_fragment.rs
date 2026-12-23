@@ -5,7 +5,6 @@ use core_presentation::lottie_animation_view::{LottieAnimationView, ANIMATION_LO
 use core_presentation::model::home::{HomeUiData, HomeUiState};
 use core_presentation::strings::ENTER_CHARACTER_NAME;
 use core_presentation::toast::Toaster;
-use core_presentation::utility::search_extensions::SearchExtensions;
 use dioxus::core::Task;
 use dioxus::html::geometry::PixelsVector2D;
 use dioxus::logger::tracing::warn;
@@ -14,11 +13,7 @@ use navigation::Route;
 
 use crate::HomeViewModel;
 
-const MINIMUM_SEARCH_LENGTH: usize = 2;
 const SEARCH_DEBOUNCE_TIME_IN_MILLISECONDS: u64 = 300;
-// A list shorter than this is taken for the result of a search by name, a longer one for
-// the full list. A list of exactly this length is taken for neither.
-const MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT: usize = 20;
 
 /// What the Home screen keeps while another route is shown: the adapter's items, as a
 /// fragment instance on the back stack keeps its fields, and the search text and the
@@ -51,34 +46,16 @@ pub fn HomeFragment() -> Element {
         mut list_scroll_top,
     } = use_context();
 
-    // Text changes pass a debounce, then drop a repeat of the last text that got
-    // through; blank text loads all characters only while the list is shorter than the
-    // maximum length above, long enough text searches by name only while it is longer.
-    // At exactly that length neither request starts.
+    // Also runs when the route mounts: the view model outlives the route and starts a
+    // request only when it is needed, so returning to a loaded list sends nothing.
     let mut search_debounce_job = use_signal(|| None::<Task>);
-    let last_searched_text = use_signal(|| None::<String>);
     let mut on_search_text_changed = move |input_text: String| {
         if let Some(job) = search_debounce_job.take() {
             job.cancel();
         }
-        let mut last_searched_text = last_searched_text;
         search_debounce_job.set(Some(spawn(async move {
             tokio::time::sleep(Duration::from_millis(SEARCH_DEBOUNCE_TIME_IN_MILLISECONDS)).await;
-            if last_searched_text.peek().as_ref() == Some(&input_text) {
-                return;
-            }
-            last_searched_text.set(Some(input_text.clone()));
-            if input_text.trim().is_empty()
-                && adapter_items.peek().len()
-                    < MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT
-            {
-                home_view_model.get_all_bending_buddies();
-                hide_keyboard().await;
-            } else if input_text.is_length_greater_or_equal_to(MINIMUM_SEARCH_LENGTH)
-                && adapter_items.peek().len()
-                    > MAXIMUM_RESPONSE_LIST_LENGTH_FOR_REQUEST_WITH_SPECIFIC_NAME_INPUT
-            {
-                home_view_model.get_bending_buddy_by_name(input_text);
+            if home_view_model.search(&input_text) {
                 hide_keyboard().await;
             }
         })));
@@ -91,7 +68,9 @@ pub fn HomeFragment() -> Element {
     use_effect(move || match &*bending_buddy_home_ui_state.read() {
         None => {}
         Some(HomeUiState::Error { message }) => {
-            toaster.show(message);
+            if home_view_model.take_failure_announcement() {
+                toaster.show(message);
+            }
             is_bending_buddy_list_visible.set(true);
             is_animation_view_home_loading_visible.set(false);
         }
