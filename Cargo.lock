@@ -1448,6 +1448,7 @@ dependencies = [
  "core-domain",
  "core-presentation",
  "dioxus",
+ "tokio",
 ]
 
 [[package]]

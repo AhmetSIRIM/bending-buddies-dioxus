@@ -2,7 +2,6 @@ use core_presentation::component::{BendingBuddyComponent, LayoutBendingBuddyBind
 use core_presentation::lottie_animation_view::{LottieAnimationView, ANIMATION_LOADING};
 use core_presentation::model::detail::DetailUiState;
 use core_presentation::toast::Toaster;
-use core_presentation::utility::search_extensions::SearchExtensions;
 use dioxus::prelude::*;
 
 use crate::DetailViewModel;
@@ -17,9 +16,7 @@ pub fn DetailFragment(name: String) -> Element {
     let mut binding = use_signal(LayoutBendingBuddyBinding::default);
     use_drop(move || detail_view_model.on_cleared());
 
-    use_hook(move || {
-        detail_view_model.get_bending_buddy_by_name(name.trim_whitespace_after_space())
-    });
+    use_hook(move || detail_view_model.get_bending_buddy_by_name(name));
 
     let bending_buddy_detail_ui_state = detail_view_model.bending_buddy_detail_ui_state();
     let mut is_bending_buddy_detail_visible = use_signal(|| true);
