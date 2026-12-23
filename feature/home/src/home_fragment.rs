@@ -90,7 +90,11 @@ pub fn HomeFragment() -> Element {
     let mut is_animation_view_home_loading_visible = use_signal(|| false);
     use_effect(move || match &*bending_buddy_home_ui_state.read() {
         None => {}
-        Some(HomeUiState::Error { message }) => toaster.show(message),
+        Some(HomeUiState::Error { message }) => {
+            toaster.show(message);
+            is_bending_buddy_list_visible.set(true);
+            is_animation_view_home_loading_visible.set(false);
+        }
         Some(HomeUiState::Loading) => {
             is_bending_buddy_list_visible.set(false);
             is_animation_view_home_loading_visible.set(true);

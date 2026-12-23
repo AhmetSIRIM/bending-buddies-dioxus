@@ -23,7 +23,11 @@ pub fn DetailFragment(name: String) -> Element {
     let mut is_animation_view_detail_loading_visible = use_signal(|| false);
     use_effect(move || match &*bending_buddy_detail_ui_state.read() {
         None => {}
-        Some(DetailUiState::Error { message }) => toaster.show(message),
+        Some(DetailUiState::Error { message }) => {
+            toaster.show(message);
+            is_bending_buddy_detail_visible.set(false);
+            is_animation_view_detail_loading_visible.set(false);
+        }
         Some(DetailUiState::Loading) => {
             is_bending_buddy_detail_visible.set(false);
             is_animation_view_detail_loading_visible.set(true);
