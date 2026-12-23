@@ -3,6 +3,7 @@ use std::io;
 use std::sync::Arc;
 
 use core_data::dto::BendingBuddyResponseItem;
+use core_domain::entity::BendingBuddyEntity;
 
 pub const SAMPLE_RESPONSE_FOR_GET_ALL_BENDING_BUDDIES: &str =
     include_str!("../fixtures/BendingBuddyResponse.JSON");
@@ -15,21 +16,22 @@ pub const KORRA_PARAMETER: &str = "Korra";
 
 pub fn sample_bending_buddy_response_item() -> BendingBuddyResponseItem {
     BendingBuddyResponseItem {
-        affiliation: None,
+        affiliation: Some("Team Avatar".to_string()),
         allies: None,
         enemies: None,
         id: None,
         name: Some(KORRA_PARAMETER.to_string()),
-        photo_url: None,
+        photo_url: Some("https://images.example/korra.png".to_string()),
     }
 }
 
-/// The state a stub emits after `Loading`.
-#[derive(Clone, Copy)]
-pub enum NetworkResponseStateEnumForTest {
-    Error,
-    Success,
-    Loading,
+/// [`sample_bending_buddy_response_item`] as the domain layer sees it.
+pub fn sample_bending_buddy_entity() -> BendingBuddyEntity {
+    BendingBuddyEntity {
+        name: KORRA_PARAMETER.to_string(),
+        image_url: "https://images.example/korra.png".to_string(),
+        affiliation: "Team Avatar".to_string(),
+    }
 }
 
 pub fn sample_unknown_error_exception() -> Arc<dyn Error + Send + Sync> {

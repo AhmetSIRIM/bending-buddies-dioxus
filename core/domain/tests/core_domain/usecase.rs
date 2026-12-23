@@ -1,4 +1,3 @@
+mod bending_buddy_repository_doubles;
 mod get_all_bending_buddies_use_case;
 mod get_bending_buddy_by_name_use_case;
-mod stub_get_all_bending_buddies_use_case;
-mod stub_get_bending_buddy_by_name_use_case;
