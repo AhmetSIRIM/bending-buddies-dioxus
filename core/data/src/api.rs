@@ -5,10 +5,9 @@ use crate::dto::BendingBuddyResponseItem;
 
 const CHARACTERS_PATH: &str = "characters";
 
-/// The all-characters request, sent as written: `NUMBER` is a literal placeholder, not a
-/// number. Observed server behaviour: this query returns the full list, where the bare
-/// `CHARACTERS_PATH` returns 20 items.
-const ALL_CHARACTERS_PATH: &str = "characters?perPage=NUMBER&page=NUMBER";
+/// Asks for every match in one page: without a page size the server cuts off the answer,
+/// for a search by name as well as for the full list.
+const CHARACTERS_PER_PAGE: u32 = 1000;
 
 /// The character requests of the remote API. A failed request returns its error.
 pub trait BendingBuddyApi {
@@ -42,7 +41,8 @@ impl BendingBuddyApi for BendingBuddyApiImpl {
     ) -> Result<Vec<BendingBuddyResponseItem>, Box<dyn Error + Send + Sync>> {
         Ok(self
             .client
-            .get(format!("{}{}", self.base_url, ALL_CHARACTERS_PATH))
+            .get(format!("{}{}", self.base_url, CHARACTERS_PATH))
+            .query(&[("perPage", CHARACTERS_PER_PAGE)])
             .send()
             .await?
             .error_for_status()?
@@ -58,6 +58,7 @@ impl BendingBuddyApi for BendingBuddyApiImpl {
             .client
             .get(format!("{}{}", self.base_url, CHARACTERS_PATH))
             .query(&[("name", bending_buddy_name)])
+            .query(&[("perPage", CHARACTERS_PER_PAGE)])
             .send()
             .await?
             .error_for_status()?
