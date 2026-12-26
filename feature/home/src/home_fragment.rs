@@ -55,9 +55,7 @@ pub fn HomeFragment() -> Element {
         }
         search_debounce_job.set(Some(spawn(async move {
             tokio::time::sleep(Duration::from_millis(SEARCH_DEBOUNCE_TIME_IN_MILLISECONDS)).await;
-            if home_view_model.search(&input_text) {
-                hide_keyboard().await;
-            }
+            home_view_model.search(&input_text);
         })));
     };
     use_hook(move || on_search_text_changed(search_edit_text.peek().clone()));
@@ -92,6 +90,7 @@ pub fn HomeFragment() -> Element {
                     id: "search-edit-text",
                     class: "search-edit-text",
                     r#type: "text",
+                    enterkeyhint: "search",
                     // A blank placeholder lets the label tell an empty field by `:placeholder-shown`.
                     placeholder: " ",
                     initial_value: "{search_edit_text}",
@@ -100,12 +99,20 @@ pub fn HomeFragment() -> Element {
                         search_edit_text.set(text.clone());
                         on_search_text_changed(text);
                     },
+                    onkeydown: move |event| async move {
+                        if event.key() == Key::Enter {
+                            hide_keyboard().await;
+                        }
+                    },
                 }
                 label { class: "search-label", r#for: "search-edit-text", {ENTER_CHARACTER_NAME} }
             }
             div {
                 class: "bending-buddy-list",
                 visibility: if is_bending_buddy_list_visible() { "visible" } else { "hidden" },
+                // Sent once per drag, when the WebView takes the touch over to scroll. The
+                // scroll event would also follow a change of the items or of the offset.
+                onpointercancel: move |_| hide_keyboard(),
                 onscroll: move |event| list_scroll_top.set(event.scroll_top()),
                 onmounted: move |event| async move {
                     let scroll_offset = PixelsVector2D::new(0.0, *list_scroll_top.peek());
