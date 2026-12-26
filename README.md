@@ -1,5 +1,14 @@
 # bending-buddies-dioxus
 
+> [!IMPORTANT]
+> **Archived, December 2026**
+>
+> I built this to see how far Dioxus gets on Android, and it answered that.
+>
+> While I was finishing it, two new languages went public within a week: [Blood](https://github.com/anomalyco/blood), and [Rattle](https://github.com/anthropics/rattle) from Anthropic. Neither is ready for production, and Rattle does not target Android at all. Still, I do not expect mobile to move forward with frameworks built on the languages we already have. I tried this one in case it did.
+>
+> If the languages themselves can change this fast, a comparison like this one ages quickly. Sadly, I no longer expect it to be worth much, so I am not taking it further.
+
 The Android app [BendingBuddies](https://github.com/AhmetSIRIM/BendingBuddies) (Kotlin, XML views), rebuilt in Rust with [Dioxus](https://dioxuslabs.com), one commit at a time.
 
 The question behind it: how far does Dioxus get on Android, and where does it drift from a native app? The short answer is that the whole app works. The drift is not in the screens. It is in what Android gives a native app for free: BACK, state that survives navigation, and the app icon.
