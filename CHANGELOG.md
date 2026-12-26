@@ -2,7 +2,7 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-26
 
 ### Added
 
@@ -21,3 +21,5 @@ Flaws carried over from the original app:
 - A late answer no longer replaces a newer one.
 - A search can be narrowed, widened or typed slowly.
 - The keyboard stays open while a search runs.
+
+[0.1.0]: https://github.com/AhmetSIRIM/bending-buddies-dioxus/releases/tag/v0.1.0
