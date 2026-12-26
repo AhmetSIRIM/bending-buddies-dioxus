@@ -128,7 +128,7 @@ pub fn HomeFragment() -> Element {
                             let name = home_ui_data.name.clone();
                             move |_| {
                                 navigator.push(Route::DetailFragment {
-                                    name: name.clone(),
+                                    name: name.clone().into(),
                                 });
                             }
                         },

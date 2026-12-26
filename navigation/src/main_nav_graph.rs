@@ -5,12 +5,14 @@
 
 use dioxus::prelude::*;
 
-#[derive(Clone, PartialEq, Routable)]
+use crate::name_segment::NameSegment;
+
+#[derive(Clone, Debug, PartialEq, Routable)]
 pub enum Route {
     #[route("/", HomeDestination)]
     HomeFragment {},
     #[route("/detail/:name", DetailDestination)]
-    DetailFragment { name: String },
+    DetailFragment { name: NameSegment },
 }
 
 /// The screens behind the routes, provided as a context above the router.
@@ -29,6 +31,27 @@ fn HomeDestination() -> Element {
 }
 
 #[component]
-fn DetailDestination(name: String) -> Element {
-    (use_context::<MainNavGraph>().detail_fragment)(name)
+fn DetailDestination(name: NameSegment) -> Element {
+    (use_context::<MainNavGraph>().detail_fragment)(name.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn when_a_detail_route_is_written_and_read_back_the_name_is_the_same() {
+        for name in [
+            "Dock/Xu/Bushi",
+            "Bumi (King of Omashu)",
+            "Thod's",
+            "100%?#%2F/",
+        ] {
+            let route = Route::DetailFragment {
+                name: name.to_string().into(),
+            };
+
+            assert_eq!(route.to_string().parse::<Route>().ok(), Some(route));
+        }
+    }
 }
